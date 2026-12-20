@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kumpul</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#16213e;--mute:#737b8f;--line:#e3e6ee;--accent:#4f46e5;--accent2:#e11d74;--danger:#c62828;--ring:conic-gradient(from 200deg,#f9a825,#e11d74,#4f46e5,#f9a825)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1120;--card:#141a2e;--ink:#e8ecf8;--mute:#93a0bf;--line:#262f4b;--accent:#8b85ff;--accent2:#ff5fa2;--danger:#ff7b7b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hidden{display:none!important}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.04em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* masuk */
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;width:100%;max-width:380px}
+.box h1{margin:14px 0 4px;font-size:20px}
+.box p{color:var(--mute);margin:0 0 18px}
+.box input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:10px}
+.btn{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;margin-top:8px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{width:auto;padding:7px 14px;margin:0}
+.row{display:flex;gap:8px}.row .btn{margin-top:0}
+.sep{display:flex;align-items:center;gap:10px;color:var(--mute);margin:14px 0 6px;font-size:13px}
+.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+#pesan{min-height:20px;font-size:13px;color:var(--danger);margin-top:10px}
+#pesan.ok{color:var(--accent)}
+/* kerangka */
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+header .sp{flex:1}
+.badge{background:var(--accent2);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+main{max-width:470px;margin:0 auto;padding:0 0 90px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .in{display:flex;width:100%;max-width:470px}
+nav button{flex:1;background:none;border:0;padding:12px 0;color:var(--mute);display:grid;place-items:center}
+nav button.on{color:var(--ink)}
+svg{display:block}
+/* stories */
+#stories{display:flex;gap:14px;overflow-x:auto;padding:14px 14px 10px;border-bottom:1px solid var(--line);scrollbar-width:none}
+#stories::-webkit-scrollbar{display:none}
+.st{background:none;border:0;padding:0;width:66px;flex:none;text-align:center;font-size:12px}
+.st .ring{width:64px;height:64px;border-radius:50%;background:var(--ring);padding:3px;margin-bottom:4px}
+.st .ring .av{width:100%;height:100%;border:3px solid var(--bg)}
+.st span.n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:84px;height:84px;font-size:32px}
+/* kartu */
+.card{background:var(--card);border-bottom:1px solid var(--line);margin-bottom:6px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ph .u{background:none;border:0;padding:0;display:flex;align-items:center;gap:10px;font-weight:600;text-align:left}
+.ph small{color:var(--mute);font-weight:400}
+.ph .sp{flex:1}
+.fotowrap{position:relative;background:var(--bg)}
+.foto{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;user-select:none}
+.pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff;opacity:0}
+.pop svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.pop.go{animation:pop .7s ease}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop.go{animation:none}}
+.teks{padding:18px 14px;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.act{display:flex;gap:14px;padding:10px 12px 4px}
+.act button{background:none;border:0;padding:0;color:var(--ink)}
+.act button.on{color:var(--accent2)}
+.info{padding:0 14px;font-size:14px;overflow-wrap:anywhere}
+.info b{margin-right:5px}
+.info .jml{font-weight:600;margin-bottom:2px}
+.info .cap{white-space:pre-wrap}
+.info .w{color:var(--mute);font-size:12px;margin:4px 0 6px}
+.kom div{margin-bottom:3px}
+.x,.del{background:none;border:0;color:var(--danger);font-size:12px;margin-left:6px;padding:0}
+.del{font-size:13px;font-weight:600;margin:0}
+.kform{display:flex;gap:8px;padding:8px 14px 12px;align-items:center}
+.kform input{flex:1;border:0;background:none;padding:6px 0;outline-offset:4px}
+.kform button{background:none;border:0;color:var(--accent);font-weight:600}
+.tabs{display:flex;border-bottom:1px solid var(--line)}.tabs button{flex:1;background:none;border:0;padding:11px;font-weight:600;color:var(--mute)}.tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.angka{display:flex;gap:14px;font-size:14px;margin-top:6px;flex-wrap:wrap}.angka b{margin-right:3px}
+.bio{padding:0 16px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kosong{text-align:center;color:var(--mute);padding:40px 14px}
+.admbar{background:var(--accent2);color:#fff;padding:10px 14px;font-size:14px}
+/* tambah */
+.pad{padding:16px 14px}
+.pad h2{margin:0 0 12px;font-size:18px}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;resize:vertical;min-height:90px}
+#prev{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;margin-top:10px}
+.err{font-size:13px;color:var(--danger);margin-top:8px}
+/* cari */
+.cari input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.hasil{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:10px 0;text-align:left;font-weight:600}
+/* profil */
+.prof{display:flex;align-items:center;gap:22px;padding:18px 16px 10px}
+.prof h2{margin:0 0 2px;font-size:19px}
+.prof small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid var(--line);margin-top:10px}
+.tile{aspect-ratio:1/1;border:0;padding:0;background:var(--card);overflow:hidden;position:relative}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{display:block;padding:8px;font-size:12px;text-align:left;overflow:hidden;max-height:100%}
+/* modal */
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+#modal .in{background:var(--card);border-radius:14px;width:100%;max-width:470px;max-height:92vh;overflow-y:auto}
+#modal .tutup{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--card);padding:6px 10px}
+#modal .tutup button{background:none;border:0;font-size:22px;line-height:1;padding:4px 8px}
+</style>
+</head>
+<body>
+
+<!-- MASUK -->
+<section id="auth" class="hidden">
+  <div class="box">
+    <div class="logo">Kumpul</div>
+    <h1>Masuk ke Kumpul</h1>
+    <p>Bagikan foto, beri like, dan ngobrol di komentar.</p>
+    <button class="btn" id="bGoogle">Lanjutkan dengan Google</button>
+    <div class="sep">atau pakai email</div>
+    <input id="email" type="email" placeholder="Email" autocomplete="email">
+    <input id="sandi" type="password" placeholder="Kata sandi (min. 6 karakter)" autocomplete="current-password">
+    <div class="row">
+      <button class="btn main" id="bMasuk">Masuk</button>
+      <button class="btn" id="bDaftar">Daftar</button>
+    </div>
+    <div class="sep">atau</div>
+    <button class="btn" id="bTamu">Masuk sebagai tamu</button>
+    <div id="pesan" role="status"></div>
+  </div>
+</section>
+
+<!-- APLIKASI -->
+<section id="app" class="hidden">
+  <header>
+    <div class="logo">Kumpul</div>
+    <span id="badgeAdmin" class="badge hidden">Admin</span>
+  </header>
+  <main>
+    <div id="vHome">
+      <div id="admbar" class="admbar hidden"></div>
+      <div class="tabs"><button class="on" data-m="semua">Untuk Kamu</button><button data-m="ikuti">Mengikuti</button></div>
+      <div id="stories"></div>
+      <div id="feed"></div>
+    </div>
+    <div id="vSearch" class="hidden pad cari">
+      <input id="q" type="search" placeholder="Cari nama pengguna" autocomplete="off">
+      <div id="hasil" style="margin-top:8px"></div>
+    </div>
+    <div id="vAdd" class="hidden pad">
+      <h2>Postingan baru</h2>
+      <input type="file" id="file" accept="image/*">
+      <img id="prev" class="hidden" alt="Pratinjau foto">
+      <textarea id="cap" placeholder="Tulis keterangan..." maxlength="2000" style="margin-top:10px"></textarea>
+      <button class="btn main" id="bPosting">Bagikan</button>
+      <div id="pesanPost" class="err"></div>
+    </div>
+    <div id="vProfile" class="hidden"></div>
+  </main>
+  <nav><div class="in">
+    <button data-v="Home" aria-label="Beranda"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></button>
+    <button data-v="Search" aria-label="Cari"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button>
+    <button data-v="Add" aria-label="Tambah postingan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+    <button data-v="Profile" aria-label="Profil"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+  </div></nav>
+</section>
+
+<div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="in"><div class="tutup"><button id="bTutup" aria-label="Tutup">&times;</button></div><div id="modalBody"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ====== ISI DUA BARIS INI (lihat README) ======
+const SUPABASE_URL  = "https://jefcxbltgumudvkoniho.supabase.co";
+const SUPABASE_KEY  = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplZmN4Ymx0Z3VtdWR2a29uaWhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDIxMDEsImV4cCI6MjExMzI3ODEwMX0.5WKJMfBcUZEYiZ6yZdfNYc_1nGPYZjueYvD3GWgZfC8";
+const ADMIN_EMAIL   = "sopiyanyani20@gmail.com"; // hanya untuk tampilan; keamanan asli ada di schema.sql
+// ===============================================
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const SEL = "id,user_id,caption,image_url,created_at,profiles!user_id(username,avatar_url),likes(user_id),comments(id,user_id,body,created_at,profiles!user_id(username))";
+let feedMode="semua", me=null, myProfile=null, isAdmin=false, view="Home", profileId=null, modalPostId=null;
+
+const IC={
+  heart:f=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21C5 16.5 2 12.5 2 9a5 5 0 0 1 10-1.5A5 5 0 0 1 22 9c0 3.5-3 7.5-10 12z"/></svg>`,
+  chat:`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg>`
+};
+function esc(s){const d=document.createElement("div");d.textContent=s??"";return d.innerHTML}
+function pesan(t,ok){const p=$("pesan");p.textContent=t||"";p.className=ok?"ok":""}
+function waktu(t){
+  const s=(Date.now()-new Date(t))/1000;
+  if(s<60)return "baru saja"; if(s<3600)return Math.floor(s/60)+" menit lalu";
+  if(s<86400)return Math.floor(s/3600)+" jam lalu"; return Math.floor(s/86400)+" hari lalu";
+}
+function avatar(p,cls){
+  const n=(p&&p.username)||"?";
+  return `<span class="av ${cls||""}">${p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="">`:esc(n[0].toUpperCase())}</span>`;
+}
+
+// ---------- MASUK ----------
+$("bGoogle").onclick=async()=>{const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(error)pesan(error.message)};
+$("bMasuk").onclick=async()=>{
+  pesan("");
+  const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("sandi").value});
+  if(error)pesan(error.message==="Invalid login credentials"?"Email atau kata sandi salah, atau email belum dikonfirmasi.":error.message);
+};
+$("bDaftar").onclick=async()=>{
+  pesan("");
+  const {data,error}=await db.auth.signUp({email:$("email").value.trim(),password:$("sandi").value,options:{emailRedirectTo:location.href.split("#")[0]}});
+  if(error)return pesan(error.message);
+  if(!data.session)pesan("Pendaftaran berhasil. Cek email kamu dan klik link konfirmasi, lalu masuk.",true);
+};
+$("bTamu").onclick=async()=>{pesan("");const {error}=await db.auth.signInAnonymously();if(error)pesan("Login tamu gagal: "+error.message)};
+
+db.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>mulai(session),0)});
+
+async function mulai(session){
+  if(!session){me=null;$("app").classList.add("hidden");$("auth").classList.remove("hidden");return}
+  if(me&&me.id===session.user.id)return; // abaikan event ulang (refresh token)
+  me=session.user;
+  isAdmin=!!me.email&&me.email.toLowerCase()===ADMIN_EMAIL&&!!me.email_confirmed_at;
+  const {data}=await db.from("profiles").select("*").eq("id",me.id).maybeSingle();
+  myProfile=data;
+  $("badgeAdmin").classList.toggle("hidden",!isAdmin);
+  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
+  pindah("Home");
+}
+
+// ---------- NAVIGASI ----------
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  if(b.dataset.v==="Profile")profileId=me.id;
+  pindah(b.dataset.v);
+});
+function pindah(v){
+  view=v;
+  ["Home","Search","Add","Profile"].forEach(n=>$("v"+n).classList.toggle("hidden",n!==v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v&&(v!=="Profile"||profileId===me.id)));
+  window.scrollTo(0,0);
+  if(v==="Home")muatFeed();
+  if(v==="Profile")muatProfil(profileId||me.id);
+}
+function bukaProfil(id){tutupModal();profileId=id;pindah("Profile")}
+
+// ---------- FEED + STORIES ----------
+async function muatFeed(){
+  let q=db.from("posts").select(SEL).order("created_at",{ascending:false}).limit(50);
+  if(feedMode==="ikuti"){
+    const {data:f}=await db.from("follows").select("following_id").eq("follower_id",me.id);
+    q=q.in("user_id",(f||[]).map(x=>x.following_id).concat(me.id));
+  }
+  const {data,error}=await q;
+  const feed=$("feed");
+  if(error){feed.innerHTML=`<div class="kosong">Gagal memuat: ${esc(error.message)}</div>`;return}
+  if(isAdmin){
+    const k=data.reduce((a,p)=>a+p.comments.length,0);
+    $("admbar").textContent=`Mode admin aktif: ${data.length} postingan, ${k} komentar. Kamu bisa menghapus konten siapa saja.`;
+    $("admbar").classList.remove("hidden");
+  }else $("admbar").classList.add("hidden");
+  // lingkaran di atas feed: akun yang baru posting
+  const seen=new Map();
+  data.forEach(p=>{if(!seen.has(p.user_id))seen.set(p.user_id,p.profiles)});
+  $("stories").classList.toggle("hidden",!seen.size);
+  $("stories").innerHTML=[...seen].slice(0,15).map(([id,pr])=>`<button class="st" data-u="${id}"><div class="ring">${avatar(pr)}</div><span class="n">${esc(id===me.id?"Kamu":pr?.username)}</span></button>`).join("");
+  feed.innerHTML=data.length?data.map(kartu).join(""):`<div class="kosong">Belum ada postingan. Ketuk tombol + untuk memulai.</div>`;
+}
+document.querySelector(".tabs").onclick=e=>{
+  const b=e.target.closest("[data-m]");if(!b)return;
+  feedMode=b.dataset.m;
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  muatFeed();
+};
+$("stories").onclick=e=>{const b=e.target.closest("[data-u]");if(b)bukaProfil(b.dataset.u)};
+
+function kartu(p){
+  const liked=p.likes.some(l=>l.user_id===me.id);
+  const boleh=isAdmin||p.user_id===me.id;
+  p.comments.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const nama=esc(p.profiles?.username);
+  return `<article class="card" data-id="${p.id}">
+    <div class="ph"><button class="u" data-a="profil" data-u="${p.user_id}">${avatar(p.profiles)}<span>${nama}</span></button><span class="sp"></span>${boleh?`<button class="del" data-a="hapusPost">Hapus</button>`:""}</div>
+    ${p.image_url
+      ?`<div class="fotowrap" data-a="foto"><img class="foto" src="${esc(p.image_url)}" alt="Foto dari ${nama}" loading="lazy" draggable="false"><div class="pop" aria-hidden="true">${IC.heart(true).replace(/width="26" height="26"/,'width="96" height="96"')}</div></div>`
+      :`<div class="teks" data-a="foto">${esc(p.caption)}<div class="pop" aria-hidden="true"></div></div>`}
+    <div class="act"><button data-a="like" class="${liked?"on":""}" aria-label="Suka" aria-pressed="${liked}">${IC.heart(liked)}</button><button data-a="fokus" aria-label="Komentar">${IC.chat}</button></div>
+    <div class="info">
+      <div class="jml">${p.likes.length} suka</div>
+      ${p.image_url&&p.caption?`<div class="cap"><b>${nama}</b>${esc(p.caption)}</div>`:""}
+      <div class="kom">${p.comments.map(c=>`<div data-c="${c.id}"><b>${esc(c.profiles?.username)}</b>${esc(c.body)}${(isAdmin||c.user_id===me.id)?`<button class="x" data-a="hapusKom">hapus</button>`:""}</div>`).join("")}</div>
+      <div class="w">${waktu(p.created_at)}</div>
+    </div>
+    <div class="kform"><input placeholder="Tambahkan komentar..." maxlength="1000" aria-label="Komentar"><button data-a="kirimKom">Kirim</button></div>
+  </article>`;
+}
+
+async function aksi(e){
+  const t=e.target.closest("[data-a]"); if(!t)return;
+  const a=t.dataset.a, card=t.closest("article"); if(!card&&a!=="profil")return;
+  if(a==="profil")return bukaProfil(t.dataset.u);
+  if(a==="foto")return; // ditangani dblclick
+  const id=+card.dataset.id;
+  if(a==="fokus")return card.querySelector(".kform input").focus();
+  if(a==="like"){
+    if(t.classList.contains("on"))await db.from("likes").delete().eq("post_id",id).eq("user_id",me.id);
+    else await db.from("likes").insert({post_id:id});
+  }else if(a==="hapusPost"){
+    if(!confirm("Hapus postingan ini?"))return;
+    const {data:p}=await db.from("posts").select("image_url").eq("id",id).maybeSingle();
+    await db.from("posts").delete().eq("id",id);
+    if(p&&p.image_url){const m=p.image_url.split("/photos/")[1];if(m)await db.storage.from("photos").remove([decodeURIComponent(m)])}
+    tutupModal();
+  }else if(a==="hapusKom"){
+    if(!confirm("Hapus komentar ini?"))return;
+    await db.from("comments").delete().eq("id",+t.closest("[data-c]").dataset.c);
+  }else if(a==="kirimKom"){
+    const inp=card.querySelector(".kform input"),tx=inp.value.trim();if(!tx)return;
+    const {error}=await db.from("comments").insert({post_id:id,body:tx});
+    if(error)return alert(error.message);
+  }
+  segarkan();
+}
+async function dobelKetuk(e){
+  const w=e.target.closest("[data-a=foto]"); if(!w)return;
+  const card=w.closest("article"), btn=card.querySelector("[data-a=like]");
+  const pop=w.querySelector(".pop"); pop.classList.remove("go"); void pop.offsetWidth; pop.classList.add("go");
+  if(btn.classList.contains("on"))return;
+  await db.from("likes").insert({post_id:+card.dataset.id});
+  segarkan();
+}
+["feed","modalBody"].forEach(i=>{$(i).addEventListener("click",aksi);$(i).addEventListener("dblclick",dobelKetuk)});
+$("feed").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".kform input"))e.target.nextElementSibling.click()});
+$("modalBody").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".kform input"))e.target.nextElementSibling.click()});
+
+async function segarkan(){
+  if(modalPostId)await isiModal(modalPostId);
+  if(view==="Home")muatFeed();
+  if(view==="Profile")muatProfil(profileId);
+}
+
+// ---------- MODAL ----------
+async function bukaModal(id){modalPostId=id;$("modal").classList.remove("hidden");await isiModal(id)}
+async function isiModal(id){
+  const {data}=await db.from("posts").select(SEL).eq("id",id).maybeSingle();
+  if(!data){tutupModal();return}
+  $("modalBody").innerHTML=kartu(data);
+}
+function tutupModal(){modalPostId=null;$("modal").classList.add("hidden");$("modalBody").innerHTML=""}
+$("bTutup").onclick=tutupModal;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")tutupModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modalPostId)tutupModal()});
+
+// ---------- PROFIL ----------
+async function muatProfil(id){
+  const box=$("vProfile");
+  const [{data:pr},{data:ps},{data:fl}]=await Promise.all([
+    db.from("profiles").select("*").eq("id",id).maybeSingle(),
+    db.from("posts").select("id,image_url,caption").eq("user_id",id).order("created_at",{ascending:false}),
+    db.from("follows").select("follower_id,following_id").or(`follower_id.eq.${id},following_id.eq.${id}`)
+  ]);
+  if(!pr){box.innerHTML=`<div class="kosong">Profil tidak ditemukan.</div>`;return}
+  const f=fl||[],pengikut=f.filter(x=>x.following_id===id),mengikuti=f.filter(x=>x.follower_id===id);
+  const aku=pengikut.some(x=>x.follower_id===me.id),milikku=id===me.id;
+  box.innerHTML=`<div class="prof">${avatar(pr,"big")}<div style="flex:1"><h2>${esc(pr.username)}</h2>
+    <div class="angka"><span><b>${ps.length}</b>postingan</span><span><b>${pengikut.length}</b>pengikut</span><span><b>${mengikuti.length}</b>mengikuti</span></div></div></div>
+    <div class="bio">${pr.is_guest?"<small>Akun tamu</small>\n":""}${esc(pr.bio)}</div>
+    <div class="row" style="padding:0 16px 12px">${milikku
+      ?`<button class="btn small" id="bEdit">Edit profil</button><button class="btn small" id="bFoto">Ganti foto</button><button class="btn small" id="bKeluar">Keluar</button><input type="file" id="fAv" accept="image/*" hidden>`
+      :`<button class="btn small ${aku?"":"main"}" id="bIkuti">${aku?"Berhenti ikuti":"Ikuti"}</button>`}</div>
+    <div class="grid">${ps.map(p=>`<button class="tile" data-p="${p.id}" aria-label="Buka postingan">${p.image_url?`<img src="${esc(p.image_url)}" alt="" loading="lazy">`:`<span>${esc(p.caption)}</span>`}</button>`).join("")}</div>
+    ${ps.length?"":`<div class="kosong">Belum ada postingan.</div>`}`;
+  const on=(i,fn)=>{const e=$(i);if(e)e.onclick=fn};
+  on("bKeluar",()=>{me=null;db.auth.signOut()});
+  on("bIkuti",async()=>{
+    const r=aku?await db.from("follows").delete().eq("follower_id",me.id).eq("following_id",id):await db.from("follows").insert({following_id:id});
+    if(r.error)alert(r.error.message+"\n(Sudah menjalankan sql/4-fitur.sql?)");
+    muatProfil(id);
+  });
+  on("bEdit",async()=>{
+    const n=prompt("Nama pengguna:",pr.username);if(n===null)return;
+    const b=prompt("Bio (maks. 150 karakter):",pr.bio||"");if(b===null)return;
+    const {error}=await db.from("profiles").update({username:n.trim()||pr.username,bio:b.trim().slice(0,150)}).eq("id",me.id);
+    if(error)alert(error.message+"\n(Sudah menjalankan sql/4-fitur.sql?)");
+    muatProfil(id);
+  });
+  on("bFoto",()=>$("fAv").click());
+  if($("fAv"))$("fAv").onchange=async()=>{
+    const fi=$("fAv").files[0];if(!fi)return;
+    if(fi.size>5*1024*1024)return alert("Ukuran foto maksimal 5 MB.");
+    const ext=(fi.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const path=`${me.id}/avatar-${Date.now()}.${ext}`;
+    const up=await db.storage.from("photos").upload(path,fi,{contentType:fi.type});
+    if(up.error)return alert(up.error.message);
+    await db.from("profiles").update({avatar_url:db.storage.from("photos").getPublicUrl(path).data.publicUrl}).eq("id",me.id);
+    muatProfil(id);
+  };
+}
+$("vProfile").addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(t)bukaModal(+t.dataset.p)});
+
+// ---------- CARI ----------
+let tmr;
+$("q").oninput=()=>{
+  clearTimeout(tmr);
+  tmr=setTimeout(async()=>{
+    const q=$("q").value.trim().replace(/[%_,()]/g,"");
+    if(!q){$("hasil").innerHTML="";return}
+    const {data}=await db.from("profiles").select("id,username,avatar_url").ilike("username",`%${q}%`).limit(20);
+    $("hasil").innerHTML=data&&data.length?data.map(p=>`<button class="hasil" data-u="${p.id}">${avatar(p)}<span>${esc(p.username)}</span></button>`).join(""):`<div class="kosong">Tidak ada akun yang cocok.</div>`;
+  },300);
+};
+$("hasil").onclick=e=>{const b=e.target.closest("[data-u]");if(b)bukaProfil(b.dataset.u)};
+
+// ---------- POSTING ----------
+$("file").onchange=()=>{
+  const f=$("file").files[0],p=$("prev");
+  if(!f){p.classList.add("hidden");return}
+  p.src=URL.createObjectURL(f);p.classList.remove("hidden");
+};
+$("bPosting").onclick=async()=>{
+  const pp=$("pesanPost");pp.textContent="";
+  const cap=$("cap").value.trim(),f=$("file").files[0];
+  if(!cap&&!f)return pp.textContent="Pilih foto atau tulis sesuatu dulu.";
+  if(f&&f.size>5*1024*1024)return pp.textContent="Ukuran foto maksimal 5 MB.";
+  $("bPosting").disabled=true;
+  let url=null;
+  if(f){
+    const ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const path=`${me.id}/${Date.now()}.${ext}`;
+    const {error}=await db.storage.from("photos").upload(path,f,{contentType:f.type});
+    if(error){pp.textContent="Upload gagal: "+error.message;$("bPosting").disabled=false;return}
+    url=db.storage.from("photos").getPublicUrl(path).data.publicUrl;
+  }
+  const {error}=await db.from("posts").insert({caption:cap||null,image_url:url});
+  $("bPosting").disabled=false;
+  if(error)return pp.textContent=error.message;
+  $("cap").value="";$("file").value="";$("prev").classList.add("hidden");
+  pindah("Home");
+};
+
+db.auth.getSession().then(({data})=>mulai(data.session));
+</script>
+</body>
+</html>
